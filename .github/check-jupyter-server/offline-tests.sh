@@ -62,8 +62,11 @@ nbconvert_tests() {
   [[ $rc == 0 ]] && ! grep -q SKIPPED /out/nbconvert-pytest.log
 }
 
+# As root, the servers that tests/extension/test_launch.py starts without --allow-root exit, and its token file test
+# then leaves JUPYTER_TOKEN_FILE set for the tests after it. The threat model gives the same --ignore.
 python_tests() {
-  timeout -k 30 1800 python -m pytest -q -p no:cacheprovider --timeout 100 -o log_cli_level=warning
+  timeout -k 30 1800 python -m pytest -q -p no:cacheprovider --timeout 100 -o log_cli_level=warning \
+    --ignore tests/extension/test_launch.py
 }
 
 run_check tools-on-path required tools_on_path

@@ -44,7 +44,7 @@ Least: `examples/`, `docs/`, `tests/`, `pytest_plugin.py`, `static/` and `i18n/`
 
 The repository is at `/src`, installed in editable mode with the `test` extra, which brings ipykernel. The image runs as root, so a live server needs `--allow-root`.
 
-- Tests: `cd /src && python -m pytest tests/auth tests/base`. Include a test in `tests/` that fails before the fix. The pytest-jupyter fixtures `jp_fetch` and `jp_ws_fetch` send authenticated requests; pass `headers={"Authorization": ""}` to send one without the token. `jp_server_config` sets server options.
+- Tests: `cd /src && python -m pytest tests/auth tests/base`. Include a test in `tests/` that fails before the fix. The pytest-jupyter fixtures `jp_fetch` and `jp_ws_fetch` send authenticated requests; pass `headers={"Authorization": ""}` to send one without the token. `jp_server_config` sets server options. For the whole suite, add `--ignore tests/extension/test_launch.py`: its tests start a server without `--allow-root`, and as root they fail and leave `JUPYTER_TOKEN_FILE` set for the tests after them.
 - A live server: `jupyter server --allow-root --no-browser --IdentityProvider.token=secret &`, then `curl -H "Authorization: token secret" http://localhost:8888/api/contents`.
 
 ## How you rate severity

@@ -54,7 +54,7 @@ jobs:
             echo "- Enrollment files: \`$GITHUB_SHA\` of $GITHUB_REPOSITORY"
             echo "- jupyter_server: $(grep -m1 '^HEAD is' "$out/build.log" 2>/dev/null || echo 'not cloned')"
             echo "- Build: $(grep -qx 'jupyter-server builds.' "$out/build.log" 2>/dev/null && echo pass || echo FAIL)"
-            echo "- Tests in the Dockerfile: $(grep -q 'WARNING: the auth and base tests reported failures' "$out/build.log" 2>/dev/null && echo FAIL || echo 'no failure reported')"
+            echo "- Tests in the Dockerfile: $(grep -Eq '^#[0-9]+ [0-9.]+ WARNING: the auth and base tests reported failures' "$out/build.log" 2>/dev/null && echo FAIL || echo 'no failure reported')"
             if docker image inspect oss-scanner-check/built:jupyter-server > /dev/null 2>&1; then
               echo "- Image: $(docker image inspect oss-scanner-check/built:jupyter-server --format '{{.Id}}'), $(docker image ls oss-scanner-check/built:jupyter-server --format '{{.Size}}')"
             fi
